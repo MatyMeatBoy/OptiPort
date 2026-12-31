@@ -24,6 +24,18 @@ Recuperar CFG y tablas de salto completos antes de dividir funciones grandes. Bl
 
 Iterar una hipótesis observable por experimento: tipo, estructura del bucle, orden, lifetime, pool o revisión SDK. Compilar primero; variantes/permuter sirven para diferencias pequeñas y presupuestos acotados, no para sustituir una hipótesis ABI. Guardar intentos fallidos y siguiente prueba mínima. Checkpoint significa preservar, no matar/reiniciar un proceso útil por reloj.
 
+## Recuperación funcional por lotes sin matching
+
+Cuando prima la equivalencia observable y cambia la arquitectura, conservar tres representaciones por módulo y dirección. El desensamblado sirve para localizar instrucciones y datos. El borrador aporta hipótesis de tipos y flujo. La implementación mantenible expresa el comportamiento probado. Una herramienta como [Capstone](https://www.capstone-engine.org/) cubre más arquitecturas que [m2c](https://github.com/matt-kempster/m2c). Comprobar el backend, la ABI, el orden de bytes y las extensiones con una muestra conocida antes de automatizar el lote.
+
+1. Conservar una referencia independiente y reproducible. Separar el generador de borradores del código escrito a mano. Invalidar resultados cuando cambien binario, adaptador o configuración. Etiquetar datos incrustados y entradas solapadas.
+2. Elegir una ruta ejecutable corta. Traducir una operación por vez y aislar dependencias de plataforma detrás de interfaces pequeñas. Mantener en el adaptador los anchos de acceso, las direcciones y los detalles de ABI. Dar al núcleo nombres de dominio y estados explícitos. Unificar implementaciones solo después de probar las variantes.
+3. Seleccionar sustituciones por versión y dirección. Conservar el camino anterior. Probar la ruta integrada con y sin sustitución, comprobar el recuento de entradas de cada una y exigir que un desvío accidental al original falle. Respetar la prioridad de las variantes que modifican esa dirección.
+4. Comparar el primer efecto divergente. Una lectura de estado diferida hasta la operación siguiente puede devolver banderas distintas. Una escritura estrecha registrada como palabra completa puede crear una divergencia ficticia. Contrastar instrucciones, ancho y orden en el punto de observación antes de tocar la lógica. Añadir una regresión para ambos fallos.
+5. Conservar un caso con estado persistente, además de los vectores aislados. Reconstruir desde una carpeta limpia y registrar versión, comandos, resultados, límites y siguiente evento pendiente. Ver [validación de oráculos](oracle-validation.md).
+
+Separar cobertura de borradores, rutas compilables, casos diferenciales ejecutados y recorridos completos. Comparar inventarios solo con sus denominadores y revisiones. Generar miles de cuerpos rápidamente no acredita fidelidad, rendimiento ni tiempo de cierre.
+
 ## Auditar el comparador y el contexto
 
 Un score o diff relajado sirve para priorizar. No ordenar instrucciones ni borrar ramas/destinos, opcodes, addends, registros o identidades de sección para declarar igualdad. En ELF REL parte del addend vive en la instrucción; normalizar toda la palabra puede esconder cambios reales. Una relocation a otra sección no es una referencia local intercambiable.
